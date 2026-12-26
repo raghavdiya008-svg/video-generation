@@ -1,0 +1,676 @@
+{
+  "id": "baker-mage-ep01-v2",
+  "title": "The Quiet Baker (Rank-S Mage) v2",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationSec": 14.648,
+  "durationInFrames": 440,
+  "audioFile": "audio/mix.wav",
+  "lines": [
+    {
+      "id": "s1",
+      "text": "Nobody expects the quiet baker",
+      "speaker": "narrator",
+      "start": 0.03,
+      "end": 1.872
+    },
+    {
+      "id": "s2",
+      "text": "to be a rank S mage.",
+      "speaker": "narrator",
+      "start": 1.882,
+      "end": 3.177
+    },
+    {
+      "id": "s3",
+      "text": "Midnight. A cocky rogue kicks the door open.",
+      "speaker": "narrator",
+      "start": 3.197,
+      "end": 5.683
+    },
+    {
+      "id": "s4",
+      "text": "Empty the register, old man!",
+      "speaker": "rogue",
+      "start": 5.703,
+      "end": 7.54
+    },
+    {
+      "id": "s5",
+      "text": "The baker just smiled.",
+      "speaker": "narrator",
+      "start": 7.55,
+      "end": 8.797
+    },
+    {
+      "id": "s6",
+      "text": "Golden runes slammed around the alley.",
+      "speaker": "narrator",
+      "start": 8.817,
+      "end": 10.669
+    },
+    {
+      "id": "s7",
+      "text": "Wrong bakery.",
+      "speaker": "baker",
+      "start": 10.679,
+      "end": 11.507
+    },
+    {
+      "id": "s8",
+      "text": "Wait, what kind of magic is that?",
+      "speaker": "rogue",
+      "start": 11.527,
+      "end": 13.23
+    },
+    {
+      "id": "s9",
+      "text": "One snap. Boom.",
+      "speaker": "narrator",
+      "start": 13.24,
+      "end": 14.368
+    }
+  ],
+  "words": [
+    {
+      "word": "NOBODY",
+      "start": 0.03,
+      "end": 0.455,
+      "startFrame": 1,
+      "endFrame": 14,
+      "emphasis": false
+    },
+    {
+      "word": "EXPECTS",
+      "start": 0.455,
+      "end": 0.951,
+      "startFrame": 14,
+      "endFrame": 29,
+      "emphasis": false
+    },
+    {
+      "word": "THE",
+      "start": 0.951,
+      "end": 1.163,
+      "startFrame": 29,
+      "endFrame": 35,
+      "emphasis": false
+    },
+    {
+      "word": "QUIET",
+      "start": 1.163,
+      "end": 1.517,
+      "startFrame": 35,
+      "endFrame": 46,
+      "emphasis": false
+    },
+    {
+      "word": "BAKER",
+      "start": 1.517,
+      "end": 1.872,
+      "startFrame": 46,
+      "endFrame": 56,
+      "emphasis": false
+    },
+    {
+      "word": "TO",
+      "start": 1.882,
+      "end": 2.064,
+      "startFrame": 56,
+      "endFrame": 62,
+      "emphasis": false
+    },
+    {
+      "word": "BE",
+      "start": 2.064,
+      "end": 2.247,
+      "startFrame": 62,
+      "endFrame": 67,
+      "emphasis": false
+    },
+    {
+      "word": "A",
+      "start": 2.247,
+      "end": 2.355,
+      "startFrame": 67,
+      "endFrame": 71,
+      "emphasis": false
+    },
+    {
+      "word": "RANK S",
+      "start": 2.355,
+      "end": 2.812,
+      "startFrame": 71,
+      "endFrame": 84,
+      "emphasis": true
+    },
+    {
+      "word": "MAGE",
+      "start": 2.812,
+      "end": 3.177,
+      "startFrame": 84,
+      "endFrame": 95,
+      "emphasis": false
+    },
+    {
+      "word": "MIDNIGHT",
+      "start": 3.197,
+      "end": 3.763,
+      "startFrame": 96,
+      "endFrame": 113,
+      "emphasis": false
+    },
+    {
+      "word": "A",
+      "start": 3.763,
+      "end": 3.846,
+      "startFrame": 113,
+      "endFrame": 115,
+      "emphasis": false
+    },
+    {
+      "word": "COCKY",
+      "start": 3.846,
+      "end": 4.199,
+      "startFrame": 115,
+      "endFrame": 126,
+      "emphasis": false
+    },
+    {
+      "word": "ROGUE",
+      "start": 4.199,
+      "end": 4.552,
+      "startFrame": 126,
+      "endFrame": 137,
+      "emphasis": false
+    },
+    {
+      "word": "KICKS",
+      "start": 4.552,
+      "end": 4.905,
+      "startFrame": 137,
+      "endFrame": 147,
+      "emphasis": false
+    },
+    {
+      "word": "THE",
+      "start": 4.905,
+      "end": 5.117,
+      "startFrame": 147,
+      "endFrame": 154,
+      "emphasis": false
+    },
+    {
+      "word": "DOOR",
+      "start": 5.117,
+      "end": 5.4,
+      "startFrame": 154,
+      "endFrame": 162,
+      "emphasis": false
+    },
+    {
+      "word": "OPEN",
+      "start": 5.4,
+      "end": 5.683,
+      "startFrame": 162,
+      "endFrame": 170,
+      "emphasis": false
+    },
+    {
+      "word": "EMPTY",
+      "start": 5.703,
+      "end": 6.103,
+      "startFrame": 171,
+      "endFrame": 183,
+      "emphasis": false
+    },
+    {
+      "word": "THE",
+      "start": 6.103,
+      "end": 6.343,
+      "startFrame": 183,
+      "endFrame": 190,
+      "emphasis": false
+    },
+    {
+      "word": "REGISTER",
+      "start": 6.343,
+      "end": 6.984,
+      "startFrame": 190,
+      "endFrame": 210,
+      "emphasis": false
+    },
+    {
+      "word": "OLD",
+      "start": 6.984,
+      "end": 7.225,
+      "startFrame": 210,
+      "endFrame": 217,
+      "emphasis": false
+    },
+    {
+      "word": "MAN!",
+      "start": 7.225,
+      "end": 7.54,
+      "startFrame": 217,
+      "endFrame": 226,
+      "emphasis": false
+    },
+    {
+      "word": "THE",
+      "start": 7.55,
+      "end": 7.758,
+      "startFrame": 227,
+      "endFrame": 233,
+      "emphasis": false
+    },
+    {
+      "word": "BAKER",
+      "start": 7.758,
+      "end": 8.105,
+      "startFrame": 233,
+      "endFrame": 243,
+      "emphasis": false
+    },
+    {
+      "word": "JUST",
+      "start": 8.105,
+      "end": 8.382,
+      "startFrame": 243,
+      "endFrame": 251,
+      "emphasis": false
+    },
+    {
+      "word": "SMILED",
+      "start": 8.382,
+      "end": 8.797,
+      "startFrame": 251,
+      "endFrame": 264,
+      "emphasis": false
+    },
+    {
+      "word": "GOLDEN",
+      "start": 8.817,
+      "end": 9.164,
+      "startFrame": 265,
+      "endFrame": 275,
+      "emphasis": false
+    },
+    {
+      "word": "RUNES",
+      "start": 9.164,
+      "end": 9.454,
+      "startFrame": 275,
+      "endFrame": 284,
+      "emphasis": false
+    },
+    {
+      "word": "SLAMMED",
+      "start": 9.454,
+      "end": 9.859,
+      "startFrame": 284,
+      "endFrame": 296,
+      "emphasis": true
+    },
+    {
+      "word": "AROUND",
+      "start": 9.859,
+      "end": 10.206,
+      "startFrame": 296,
+      "endFrame": 306,
+      "emphasis": false
+    },
+    {
+      "word": "THE",
+      "start": 10.206,
+      "end": 10.38,
+      "startFrame": 306,
+      "endFrame": 311,
+      "emphasis": false
+    },
+    {
+      "word": "ALLEY",
+      "start": 10.38,
+      "end": 10.669,
+      "startFrame": 311,
+      "endFrame": 320,
+      "emphasis": false
+    },
+    {
+      "word": "WRONG",
+      "start": 10.679,
+      "end": 11.056,
+      "startFrame": 320,
+      "endFrame": 332,
+      "emphasis": true
+    },
+    {
+      "word": "BAKERY",
+      "start": 11.056,
+      "end": 11.507,
+      "startFrame": 332,
+      "endFrame": 345,
+      "emphasis": false
+    },
+    {
+      "word": "WAIT",
+      "start": 11.527,
+      "end": 11.79,
+      "startFrame": 346,
+      "endFrame": 354,
+      "emphasis": false
+    },
+    {
+      "word": "WHAT",
+      "start": 11.79,
+      "end": 12.052,
+      "startFrame": 354,
+      "endFrame": 362,
+      "emphasis": false
+    },
+    {
+      "word": "KIND",
+      "start": 12.052,
+      "end": 12.315,
+      "startFrame": 362,
+      "endFrame": 369,
+      "emphasis": false
+    },
+    {
+      "word": "OF",
+      "start": 12.315,
+      "end": 12.446,
+      "startFrame": 369,
+      "endFrame": 373,
+      "emphasis": false
+    },
+    {
+      "word": "MAGIC",
+      "start": 12.446,
+      "end": 12.775,
+      "startFrame": 373,
+      "endFrame": 383,
+      "emphasis": false
+    },
+    {
+      "word": "IS",
+      "start": 12.775,
+      "end": 12.906,
+      "startFrame": 383,
+      "endFrame": 387,
+      "emphasis": false
+    },
+    {
+      "word": "THAT?",
+      "start": 12.906,
+      "end": 13.23,
+      "startFrame": 387,
+      "endFrame": 397,
+      "emphasis": false
+    },
+    {
+      "word": "ONE",
+      "start": 13.24,
+      "end": 13.548,
+      "startFrame": 397,
+      "endFrame": 406,
+      "emphasis": false
+    },
+    {
+      "word": "SNAP",
+      "start": 13.548,
+      "end": 13.958,
+      "startFrame": 406,
+      "endFrame": 419,
+      "emphasis": true
+    },
+    {
+      "word": "BOOM",
+      "start": 13.958,
+      "end": 14.368,
+      "startFrame": 419,
+      "endFrame": 431,
+      "emphasis": true
+    }
+  ],
+  "shots": [
+    {
+      "id": "sh01_wide_baker",
+      "startFrame": 0,
+      "endFrame": 32,
+      "camera": "wide_baker",
+      "bakerFace": "deadpan",
+      "rogueFace": "smirk",
+      "rogueVisible": false,
+      "vfx": "none",
+      "shake": 0
+    },
+    {
+      "id": "sh02_cu_baker",
+      "startFrame": 32,
+      "endFrame": 56,
+      "camera": "cu_baker",
+      "bakerFace": "deadpan",
+      "rogueFace": "smirk",
+      "rogueVisible": false,
+      "vfx": "none",
+      "shake": 0
+    },
+    {
+      "id": "sh03_rank_s_reveal",
+      "startFrame": 56,
+      "endFrame": 96,
+      "camera": "low_baker_aura",
+      "bakerFace": "smirk",
+      "rogueFace": "smirk",
+      "rogueVisible": false,
+      "vfx": "aura_warm",
+      "shake": 0.16
+    },
+    {
+      "id": "sh04_midnight_wide",
+      "startFrame": 96,
+      "endFrame": 127,
+      "camera": "wide_alley_moon",
+      "bakerFace": "deadpan",
+      "rogueFace": "smirk",
+      "rogueVisible": true,
+      "vfx": "none",
+      "shake": 0
+    },
+    {
+      "id": "sh05_kick_door",
+      "startFrame": 127,
+      "endFrame": 171,
+      "camera": "low_rogue_kick",
+      "bakerFace": "deadpan",
+      "rogueFace": "cocky_grin",
+      "rogueVisible": true,
+      "vfx": "kick_spark",
+      "shake": 0.42
+    },
+    {
+      "id": "sh06_rogue_demand",
+      "startFrame": 171,
+      "endFrame": 203,
+      "camera": "cu_rogue",
+      "bakerFace": "deadpan",
+      "rogueFace": "cocky_grin",
+      "rogueVisible": true,
+      "vfx": "dagger_glint",
+      "shake": 0.1
+    },
+    {
+      "id": "sh07_baker_unbothered",
+      "startFrame": 203,
+      "endFrame": 226,
+      "camera": "two_shot_standoff",
+      "bakerFace": "deadpan",
+      "rogueFace": "smirk",
+      "rogueVisible": true,
+      "vfx": "none",
+      "shake": 0
+    },
+    {
+      "id": "sh08_baker_smirk",
+      "startFrame": 226,
+      "endFrame": 284,
+      "camera": "cu_baker_dutch",
+      "bakerFace": "smirk",
+      "rogueFace": "smirk",
+      "rogueVisible": true,
+      "vfx": "eye_flash",
+      "shake": 0.14
+    },
+    {
+      "id": "sh09_runes_slam_wide",
+      "startFrame": 284,
+      "endFrame": 305,
+      "camera": "hero_runes_wide",
+      "bakerFace": "smirk",
+      "rogueFace": "shocked",
+      "rogueVisible": true,
+      "vfx": "rune_wall",
+      "shake": 0.42
+    },
+    {
+      "id": "sh10_runes_trap",
+      "startFrame": 305,
+      "endFrame": 320,
+      "camera": "low_rogue_trapped",
+      "bakerFace": "smirk",
+      "rogueFace": "shocked",
+      "rogueVisible": true,
+      "vfx": "rune_trap",
+      "shake": 0.28
+    },
+    {
+      "id": "sh11_wrong_bakery",
+      "startFrame": 320,
+      "endFrame": 346,
+      "camera": "cu_baker_hero",
+      "bakerFace": "smirk",
+      "rogueFace": "shocked",
+      "rogueVisible": true,
+      "vfx": "rune_wall",
+      "shake": 0.08
+    },
+    {
+      "id": "sh12_rogue_shock_1",
+      "startFrame": 346,
+      "endFrame": 374,
+      "camera": "cu_rogue_shock",
+      "bakerFace": "smirk",
+      "rogueFace": "shocked",
+      "rogueVisible": true,
+      "vfx": "rune_trap",
+      "shake": 0.18
+    },
+    {
+      "id": "sh13_rogue_panic_wide",
+      "startFrame": 374,
+      "endFrame": 400,
+      "camera": "high_trap_reveal",
+      "bakerFace": "smirk",
+      "rogueFace": "wincing",
+      "rogueVisible": true,
+      "vfx": "rune_trap",
+      "shake": 0.2
+    },
+    {
+      "id": "sh14_snap",
+      "startFrame": 400,
+      "endFrame": 419,
+      "camera": "cu_baker_snap",
+      "bakerFace": "smirk",
+      "rogueFace": "wincing",
+      "rogueVisible": true,
+      "vfx": "snap_flare",
+      "shake": 0.24
+    },
+    {
+      "id": "sh15_boom",
+      "startFrame": 419,
+      "endFrame": 440,
+      "camera": "finale_blast",
+      "bakerFace": "smirk",
+      "rogueFace": "wincing",
+      "rogueVisible": true,
+      "vfx": "blast_finale",
+      "shake": 0.72
+    }
+  ],
+  "sfx": [
+    {
+      "frame": 32,
+      "kind": "whoosh",
+      "gain": 0.3
+    },
+    {
+      "frame": 56,
+      "kind": "bass_drop_rune",
+      "gain": 0.55
+    },
+    {
+      "frame": 96,
+      "kind": "whoosh",
+      "gain": 0.36
+    },
+    {
+      "frame": 127,
+      "kind": "thud",
+      "gain": 0.9
+    },
+    {
+      "frame": 171,
+      "kind": "shing",
+      "gain": 0.55
+    },
+    {
+      "frame": 203,
+      "kind": "whoosh",
+      "gain": 0.3
+    },
+    {
+      "frame": 216,
+      "kind": "riser",
+      "gain": 0.68
+    },
+    {
+      "frame": 284,
+      "kind": "bass_drop_rune",
+      "gain": 0.95
+    },
+    {
+      "frame": 305,
+      "kind": "thud",
+      "gain": 0.68
+    },
+    {
+      "frame": 320,
+      "kind": "whoosh",
+      "gain": 0.32
+    },
+    {
+      "frame": 346,
+      "kind": "whoosh",
+      "gain": 0.42
+    },
+    {
+      "frame": 374,
+      "kind": "thud",
+      "gain": 0.55
+    },
+    {
+      "frame": 406,
+      "kind": "snap",
+      "gain": 0.98
+    },
+    {
+      "frame": 419,
+      "kind": "boom",
+      "gain": 1
+    }
+  ]
+}

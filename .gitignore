@@ -1,0 +1,15 @@
+# Dependencies & caches
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# Temp render frames & raw intermediate zips
+_frames/
+**/out/_frames/
+_audio_tmp/
+**/_audio_tmp/
+*.zip
+.env
+.env.*

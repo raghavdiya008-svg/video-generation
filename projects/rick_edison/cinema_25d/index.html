@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Edison Steel Balls — Pixar Stop-Motion 2.5D Film</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #0a0b0d; display: flex; align-items: center; justify-content: center; }
+    #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0f1310; }
+    canvas#c { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+    #caption-layer {
+      position: absolute; left: 54px; right: 54px; top: 76.5%; transform: translateY(-50%);
+      display: flex; align-items: center; justify-content: center; pointer-events: none; z-index: 30;
+    }
+    #caption-text {
+      font-family: "Poppins", "Montserrat", "Arial Black", "Segoe UI Black", sans-serif;
+      font-weight: 900; font-size: 62px; letter-spacing: -0.6px; color: #ffffff;
+      text-align: center; line-height: 1.08;
+      -webkit-text-stroke: 12px #090a0c; paint-order: stroke fill;
+      filter: drop-shadow(0 8px 18px rgba(0,0,0,0.82));
+      transform-origin: center center;
+    }
+    #hud {
+      position: fixed; top: 12px; left: 12px; padding: 6px 10px; border-radius: 6px;
+      background: rgba(12,15,20,0.8); color: #e2e8f0; font-family: system-ui, sans-serif;
+      font-size: 13px; z-index: 50; display: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="c" width="1080" height="1920"></canvas>
+    <div id="caption-layer"><span id="caption-text"></span></div>
+  </div>
+  <div id="hud">Preview</div>
+  <script type="module" src="./src/film.js"></script>
+</body>
+</html>

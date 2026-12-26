@@ -1,0 +1,30 @@
+{
+  "name": "roblox-remotion-pipeline",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reusable 1080x1920 30fps blocky 3D anime-style short video pipeline using Remotion, @remotion/three, Three.js, @react-three/postprocessing, and FFmpeg",
+  "scripts": {
+    "studio": "remotion studio",
+    "still": "remotion still src/index.ts RobloxShort out/hero_still.png --frame=240 --gl=angle",
+    "render": "remotion render src/index.ts RobloxShort out/raw_video.mp4 --gl=angle"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "9.8.2",
+    "@react-three/postprocessing": "3.2.2",
+    "@remotion/cli": "4.0.551",
+    "@remotion/three": "4.0.551",
+    "postprocessing": "6.39.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.551",
+    "three": "0.185.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.10",
+    "@types/react-dom": "19.1.7",
+    "@types/three": "0.185.0",
+    "sharp": "^0.35.6",
+    "typescript": "5.8.3"
+  }
+}

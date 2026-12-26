@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Option 2 — Cohesive Pure-2D Illustrated Diner Frame (1080×1920)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #101318; display: flex; align-items: center; justify-content: center; }
+    #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+    canvas { display: block; width: 1080px; height: 1920px; }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="c" width="1080" height="1920"></canvas>
+  </div>
+  <script type="module" src="./src/scene2d.js"></script>
+</body>
+</html>

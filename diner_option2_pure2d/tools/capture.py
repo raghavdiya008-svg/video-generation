@@ -1,0 +1,50 @@
+"""Capture 1080x1920 pure-2D Option 2 diner proof + side-by-side comparison vs user's target reference."""
+import http.server, io, os, socketserver, threading
+from PIL import Image
+from playwright.sync_api import sync_playwright
+
+W, H = 1080, 1920
+REF = r"C:\Users\dksha\.gemini\antigravity\brain\a7685ffd-c585-4292-a1d7-03fa3f52d93a\.user_uploaded\media_1798207695973_cf62d3b4.jpg"
+
+class QuietTCP(socketserver.ThreadingTCPServer):
+    allow_reuse_address = True
+    daemon_threads = True
+    def log_message(self, *args): pass
+
+def main():
+    os.makedirs('diner_option2_pure2d/out', exist_ok=True)
+    root = os.path.abspath('.')
+    class Hdl(http.server.SimpleHTTPRequestHandler):
+        def __init__(self, *a, **kw): super().__init__(*a, directory=root, **kw)
+        def log_message(self, *a): pass
+        def guess_type(self, p): return 'application/javascript' if p.endswith(('.js', '.mjs')) else super().guess_type(p)
+
+    httpd = QuietTCP(('127.0.0.1', 0), Hdl)
+    port = httpd.server_address[1]
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    url = f'http://127.0.0.1:{port}/diner_option2_pure2d/index.html'
+
+    with sync_playwright() as p:
+        b = p.chromium.launch(headless=True)
+        page = b.new_page(viewport={'width': W, 'height': H}, device_scale_factor=1)
+        page.on('console', lambda m: print(f'[{m.type}] {m.text}') if m.type == 'error' else None)
+        page.on('pageerror', lambda e: print(f'[PAGEERROR] {e}'))
+        page.goto(url, wait_until='networkidle', timeout=30000)
+        page.wait_for_function('() => window.__READY__ === true', timeout=15000)
+        raw = page.locator('#stage').screenshot(type='jpeg', quality=95)
+        b.close()
+    httpd.shutdown()
+
+    ours = Image.open(io.BytesIO(raw))
+    ours.save('diner_option2_pure2d/out/option2_1080x1920.jpg', quality=95)
+
+    ref = Image.open(REF).resize((540, 960), Image.LANCZOS)
+    o_sm = ours.resize((540, 960), Image.LANCZOS)
+    comp = Image.new('RGB', (1096, 960), (10, 12, 16))
+    comp.paste(ref, (0, 0))
+    comp.paste(o_sm, (556, 0))
+    comp.save('diner_option2_pure2d/out/ref_vs_option2.jpg', quality=95)
+    print('Saved option2_1080x1920.jpg & ref_vs_option2.jpg')
+
+if __name__ == '__main__':
+    main()

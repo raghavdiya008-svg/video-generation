@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>3 Signature Pure-Code Video Styles — Live Three.js Frame Showcase</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #0a0c10; display: flex; align-items: center; justify-content: center; }
+    #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0d1218; }
+    #gl-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    #overlay { position: absolute; inset: 0; pointer-events: none; z-index: 10; }
+
+    /* Shared badge + caption containers switched per style */
+    #top-tag {
+      position: absolute; top: 76px; left: 56px; right: 56px;
+      display: flex; align-items: center; justify-content: space-between;
+      font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
+    }
+    .tag-pill {
+      padding: 10px 22px; font-weight: 800; font-size: 24px; letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    /* Blueprint X-Ray HUD overlay */
+    #bp-hud { position: absolute; inset: 0; opacity: 0; font-family: "Consolas", "Courier New", monospace; }
+    .bp-scanlines {
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(90, 220, 255, 0.0) 0px,
+        rgba(90, 220, 255, 0.0) 4px,
+        rgba(60, 210, 255, 0.045) 5px
+      );
+    }
+    .bp-corner { position: absolute; width: 42px; height: 42px; border: 3px solid rgba(92, 232, 255, 0.7); }
+    .bp-tl { top: 44px; left: 40px; border-right: none; border-bottom: none; }
+    .bp-tr { top: 44px; right: 40px; border-left: none; border-bottom: none; }
+    .bp-bl { bottom: 44px; left: 40px; border-right: none; border-top: none; }
+    .bp-br { bottom: 44px; right: 40px; border-left: none; border-top: none; }
+    .bp-callout {
+      position: absolute; display: flex; align-items: center; gap: 12px;
+      color: #b8f2ff; font-size: 22px; font-weight: 700; letter-spacing: 1.5px;
+      text-shadow: 0 0 12px rgba(76, 224, 255, 0.65);
+    }
+    .bp-box {
+      padding: 8px 14px; border: 2px solid rgba(76, 224, 255, 0.78);
+      background: rgba(10, 24, 42, 0.72); border-radius: 4px;
+    }
+    .bp-sub { display: block; font-size: 16px; color: #ffad52; letter-spacing: 1px; margin-top: 2px; }
+    .bp-line { height: 2px; background: linear-gradient(90deg, rgba(76, 224, 255, 0.95), rgba(76, 224, 255, 0.15)); }
+
+    /* Noir Comic overlay */
+    #noir-hud { position: absolute; inset: 0; opacity: 0; }
+    #noir-stamp {
+      position: absolute; top: 196px; right: 64px;
+      padding: 12px 24px;
+      border: 6px solid #e03c2f;
+      color: #e03c2f;
+      font-family: "Impact", "Arial Black", sans-serif;
+      font-size: 44px; letter-spacing: 4px;
+      transform: rotate(9deg);
+      background: rgba(16, 20, 28, 0.72);
+      box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.65);
+    }
+    #noir-border {
+      position: absolute; inset: 28px;
+      border: 5px solid rgba(236, 226, 204, 0.85);
+      box-shadow: inset 0 0 0 3px rgba(17, 21, 29, 0.9);
+    }
+    #noir-burst {
+      position: absolute; top: 345px; left: 105px;
+      font-family: "Impact", "Arial Black", sans-serif;
+      font-size: 118px; color: #e03c2f;
+      transform: rotate(-11deg);
+      -webkit-text-stroke: 8px #11151d; paint-order: stroke fill;
+      filter: drop-shadow(8px 8px 0 #090b10);
+    }
+
+    /* Caption Layer */
+    #caption-layer {
+      position: absolute; left: 56px; right: 56px; top: 77%; transform: translateY(-50%);
+      display: flex; align-items: center; justify-content: center;
+      pointer-events: none; z-index: 25;
+    }
+    #caption-text {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 0 18px;
+      text-align: center; line-height: 1.1;
+    }
+
+    /* Style 1 Caption — Desk-Lamp Folio */
+    .cap-folio {
+      font-family: "Poppins", "Montserrat", "Arial Black", "Segoe UI Black", sans-serif;
+      font-weight: 900; font-size: 56px; letter-spacing: -0.4px; color: #ffffff;
+      -webkit-text-stroke: 11px #1a120c; paint-order: stroke fill;
+      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.75));
+    }
+    .cap-folio .hl { color: #ffd966; transform: scale(1.08) translateY(-3px); display: inline-block; }
+
+    /* Style 2 Caption — Blueprint X-Ray */
+    .cap-blueprint {
+      font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
+      font-weight: 900; font-size: 54px; letter-spacing: 1px; color: #f2f8ff;
+      -webkit-text-stroke: 9px #07101c; paint-order: stroke fill;
+      filter: drop-shadow(0 0 16px rgba(76,224,255,0.45));
+    }
+    .cap-blueprint .hl {
+      color: #5ce8ff; display: inline-block; transform: scale(1.08) translateY(-2px);
+      text-shadow: 0 0 22px rgba(76,224,255,0.85);
+    }
+
+    /* Style 3 Caption — Noir Comic Cutout */
+    .cap-noir {
+      font-family: "Impact", "Arial Black", sans-serif;
+      font-weight: 900; font-size: 74px; letter-spacing: 2px; color: #ece2cc;
+      text-transform: uppercase;
+      -webkit-text-stroke: 12px #0a0d12; paint-order: stroke fill;
+      filter: drop-shadow(9px 9px 0 #0a0d12);
+      transform: rotate(-2.5deg);
+    }
+    .cap-noir .hl {
+      color: #ff4536; display: inline-block; transform: scale(1.12) rotate(3deg) translateY(-4px);
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../../../node_modules/three/build/three.module.js",
+        "three/addons/": "../../../node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="gl-canvas" width="1080" height="1920"></canvas>
+    <div id="overlay">
+      <div id="top-tag">
+        <div id="tag-left" class="tag-pill"></div>
+        <div id="tag-right" class="tag-pill"></div>
+      </div>
+
+      <div id="bp-hud">
+        <div class="bp-scanlines"></div>
+        <div class="bp-corner bp-tl"></div>
+        <div class="bp-corner bp-tr"></div>
+        <div class="bp-corner bp-bl"></div>
+        <div class="bp-corner bp-br"></div>
+        <div class="bp-callout" style="top: 430px; left: 54px;">
+          <div class="bp-box">HYPNAGOGIA<span class="bp-sub">STATE · N1</span></div>
+          <div class="bp-line" style="width: 170px;"></div>
+        </div>
+        <div class="bp-callout" style="top: 660px; right: 54px;">
+          <div class="bp-line" style="width: 145px; background: linear-gradient(270deg, rgba(255,173,82,0.95), rgba(255,173,82,0.15));"></div>
+          <div class="bp-box" style="border-color: rgba(255,173,82,0.85);">SLEEP SWITCH<span class="bp-sub">TRIGGER · 120 ms</span></div>
+        </div>
+        <div class="bp-callout" style="top: 1095px; left: 54px;">
+          <div class="bp-box">STEEL MASS<span class="bp-sub">DROP · 1.4 KG</span></div>
+          <div class="bp-line" style="width: 115px;"></div>
+        </div>
+      </div>
+
+      <div id="noir-hud">
+        <div id="noir-border"></div>
+        <div id="noir-stamp">CASE #07</div>
+        <div id="noir-burst">!!</div>
+      </div>
+    </div>
+
+    <div id="caption-layer"><div id="caption-text"></div></div>
+  </div>
+  <script type="module" src="./src/showcase.js"></script>
+</body>
+</html>

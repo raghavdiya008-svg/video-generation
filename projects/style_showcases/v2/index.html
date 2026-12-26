@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>6 Original Pure-Code Video Styles — Midnight Heist Showcase</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #090b0f; display: flex; align-items: center; justify-content: center; }
+    #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0b0e14; }
+    #gl-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    #overlay { position: absolute; inset: 0; pointer-events: none; z-index: 12; }
+
+    /* Top Style Header Bar */
+    #top-bar {
+      position: absolute; top: 58px; left: 48px; right: 48px;
+      display: flex; align-items: center; justify-content: space-between;
+      font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
+    }
+    .pill {
+      padding: 11px 22px; font-weight: 900; font-size: 24px; letter-spacing: 3px; text-transform: uppercase;
+    }
+
+    /* CCTV Overlay */
+    #cctv-hud { position: absolute; inset: 0; opacity: 0; font-family: "Consolas", "Courier New", monospace; }
+    .cctv-scan {
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(0deg, rgba(0,0,0,0) 0px, rgba(0,0,0,0) 4px, rgba(0,255,140,0.06) 5px);
+    }
+    .cctv-rec {
+      position: absolute; top: 148px; left: 54px; display: flex; align-items: center; gap: 14px;
+      color: #e9fff3; font-size: 32px; font-weight: 700; letter-spacing: 2px;
+      text-shadow: 0 0 12px rgba(70,255,160,0.7);
+    }
+    .rec-dot { width: 22px; height: 22px; border-radius: 50%; background: #ff362e; box-shadow: 0 0 16px #ff362e; }
+    .cctv-time {
+      position: absolute; top: 150px; right: 54px; color: #b7ffda; font-size: 28px; font-weight: 700;
+      letter-spacing: 2px; text-shadow: 0 0 10px rgba(70,255,160,0.6);
+    }
+    .cctv-track {
+      position: absolute; left: 90px; top: 690px; width: 355px; height: 530px;
+      border: 4px solid rgba(110,255,175,0.85);
+      box-shadow: 0 0 18px rgba(70,255,160,0.35);
+    }
+    .cctv-track-lbl {
+      position: absolute; top: -38px; left: -2px;
+      background: rgba(110,255,175,0.92); color: #05160e;
+      font-size: 20px; font-weight: 800; padding: 4px 12px; letter-spacing: 1px;
+    }
+    .cctv-bot {
+      position: absolute; bottom: 56px; left: 54px; right: 54px;
+      display: flex; justify-content: space-between;
+      color: rgba(183,255,218,0.82); font-size: 22px; letter-spacing: 2px;
+    }
+
+    /* Dollhouse Floor Tags */
+    #doll-hud { position: absolute; inset: 0; opacity: 0; font-family: "Montserrat", "Segoe UI", sans-serif; }
+    .doll-tag {
+      position: absolute; padding: 6px 14px; font-size: 18px; font-weight: 800; letter-spacing: 2px;
+      background: #f5ecd8; color: #241914; border: 3px solid #241914; border-radius: 4px;
+      box-shadow: 4px 4px 0 rgba(0,0,0,0.45);
+    }
+
+    /* World-in-a-Jar Plaque */
+    #jar-hud { position: absolute; inset: 0; opacity: 0; font-family: Georgia, "Times New Roman", serif; }
+    #jar-plaque {
+      position: absolute; top: 1390px; left: 50%; transform: translateX(-50%);
+      padding: 12px 34px; text-align: center;
+      background: linear-gradient(180deg, #e7be6a 0%, #9b7028 100%);
+      color: #241808; border: 3px solid #4a3310; border-radius: 6px;
+      font-weight: 800; font-size: 26px; letter-spacing: 4px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.65);
+    }
+
+    /* Pop-up Sticky Note */
+    #pop-hud { position: absolute; inset: 0; opacity: 0; font-family: "Comic Sans MS", "Segoe UI", sans-serif; }
+    #sticky {
+      position: absolute; top: 175px; right: 64px; padding: 18px 24px;
+      background: #ffe97d; color: #2b2114; font-weight: 800; font-size: 26px;
+      transform: rotate(7deg); box-shadow: 8px 10px 18px rgba(0,0,0,0.45);
+      border-top: 8px solid #f0ce48;
+    }
+
+    /* Caption Layer */
+    #caption-layer {
+      position: absolute; left: 52px; right: 52px; top: 82%; transform: translateY(-50%);
+      display: flex; justify-content: center; align-items: center; z-index: 25;
+    }
+    #caption-text {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 0 16px;
+      text-align: center; line-height: 1.1;
+    }
+    .cap-clean {
+      font-family: "Poppins", "Montserrat", "Arial Black", sans-serif;
+      font-weight: 900; font-size: 54px; color: #ffffff;
+      -webkit-text-stroke: 10px #12100e; paint-order: stroke fill;
+      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.75));
+    }
+    .cap-clean .hl-gold { color: #ffd966; display: inline-block; transform: scale(1.09) translateY(-2px); }
+    .cap-clean .hl-mint { color: #5effc2; display: inline-block; transform: scale(1.09) translateY(-2px); }
+    .cap-clean .hl-coral { color: #ff6b5a; display: inline-block; transform: scale(1.09) translateY(-2px); }
+    .cap-clean .hl-cyan { color: #5ce8ff; display: inline-block; transform: scale(1.09) translateY(-2px); }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../../../node_modules/three/build/three.module.js",
+        "three/addons/": "../../../node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="gl-canvas" width="1080" height="1920"></canvas>
+    <div id="overlay">
+      <div id="top-bar">
+        <div id="tag-l" class="pill"></div>
+        <div id="tag-r" class="pill"></div>
+      </div>
+
+      <div id="cctv-hud">
+        <div class="cctv-scan"></div>
+        <div class="cctv-rec"><span class="rec-dot"></span>REC</div>
+        <div class="cctv-time">CAM 02 · 02:14:09</div>
+        <div class="cctv-track"><div class="cctv-track-lbl">MOTION · 94%</div></div>
+        <div class="cctv-bot"><span>GALLERY WING B</span><span>IR · 30FPS</span></div>
+      </div>
+
+      <div id="doll-hud">
+        <div class="doll-tag" style="top: 495px; left: 118px;">FL 2 · GALLERY</div>
+        <div class="doll-tag" style="top: 938px; left: 118px;">FL 1 · SECURITY</div>
+        <div class="doll-tag" style="top: 938px; right: 118px;">ESCAPE</div>
+      </div>
+
+      <div id="jar-hud">
+        <div id="jar-plaque">SPECIMEN #14 · HEIST</div>
+      </div>
+
+      <div id="pop-hud">
+        <div id="sticky">CH. 01<br/>THE HEIST</div>
+      </div>
+    </div>
+
+    <div id="caption-layer"><div id="caption-text"></div></div>
+  </div>
+  <script type="module" src="./src/showcase_v2.js"></script>
+</body>
+</html>

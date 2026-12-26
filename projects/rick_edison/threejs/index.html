@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Rick's Clips 3D Stickman — Thomas Edison Steel Balls (Three.js)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #0c0d10; display: flex; align-items: center; justify-content: center; }
+    #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #141916; }
+    #gl-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    #scanline-overlay {
+      position: absolute; left: 0; right: 0; height: 10px; top: -20px;
+      background: linear-gradient(180deg, rgba(120,235,255,0), rgba(165,245,255,0.95), rgba(120,235,255,0));
+      box-shadow: 0 0 28px 8px rgba(80,220,255,0.75);
+      opacity: 0; pointer-events: none; z-index: 14;
+    }
+    #overlay-ui {
+      position: absolute; inset: 0; pointer-events: none; z-index: 15;
+    }
+    #depth-hud {
+      position: absolute; inset: 0; opacity: 0; font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
+    }
+    .depth-label {
+      position: absolute; left: 155px; font-weight: 800; letter-spacing: 2px; font-size: 38px;
+      color: rgba(235,245,255,0.88); text-shadow: 0 2px 10px rgba(0,0,0,0.65);
+    }
+    #hypna-title {
+      position: absolute; left: 0; right: 0; top: 56%; text-align: center;
+      font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
+      font-weight: 800; font-size: 72px; letter-spacing: 10px; color: #f0f7ff;
+      text-shadow: 0 4px 24px rgba(100,220,255,0.85), 0 0 6px rgba(0,0,0,0.8);
+      opacity: 0;
+    }
+    #menlo-title {
+      position: absolute; right: 48px; top: 15%; text-align: right;
+      font-family: Georgia, "Times New Roman", serif; font-weight: 700;
+      font-size: 32px; letter-spacing: 5px; color: rgba(242,208,140,0.92);
+      text-shadow: 0 2px 12px rgba(0,0,0,0.85); opacity: 0;
+    }
+    #flash-layer { position: absolute; inset: 0; background: #fff9e6; opacity: 0; pointer-events: none; z-index: 18; }
+    #vignette-layer {
+      position: absolute; inset: 0; pointer-events: none; z-index: 12;
+      background: radial-gradient(ellipse at 50% 44%, rgba(0,0,0,0) 48%, rgba(6,8,8,0.58) 100%);
+    }
+    #caption-layer {
+      position: absolute; left: 48px; right: 48px; top: 77%; transform: translateY(-50%);
+      display: flex; align-items: center; justify-content: center; pointer-events: none; z-index: 25;
+    }
+    #caption-text {
+      font-family: "Poppins", "Montserrat", "Arial Black", "Segoe UI Black", sans-serif;
+      font-weight: 900; font-size: 52px; letter-spacing: -0.4px; color: #ffffff;
+      text-align: center; line-height: 1.14;
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 0 15px;
+      -webkit-text-stroke: 11px #0b0c0e; paint-order: stroke fill;
+      filter: drop-shadow(0 6px 14px rgba(0,0,0,0.75));
+      transform-origin: center center;
+    }
+    .cap-word {
+      display: inline-block;
+      color: #ffffff;
+      transform-origin: center bottom;
+      transition: none;
+    }
+    .cap-word.active {
+      color: #ffd966;
+      transform: scale(1.07) translateY(-2px);
+    }
+    #hud-preview {
+      position: fixed; top: 10px; left: 10px; padding: 6px 10px; border-radius: 6px;
+      background: rgba(10,14,18,0.78); color: #cbd5e1; font-family: system-ui, sans-serif;
+      font-size: 13px; z-index: 50; display: none;
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../../../node_modules/three/build/three.module.js",
+        "three/addons/": "../../../node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="gl-canvas" width="1080" height="1920"></canvas>
+    <div id="vignette-layer"></div>
+    <div id="scanline-overlay"></div>
+    <div id="overlay-ui">
+      <div id="menlo-title">MENLO PARK · LABORATORY</div>
+      <div id="depth-hud">
+        <div class="depth-label" style="top:18%;">AWAKE</div>
+        <div class="depth-label" style="top:33%;">LIGHT SLEEP</div>
+        <div class="depth-label" style="top:52%; color:#9eeeff;">? ? ?</div>
+        <div class="depth-label" style="top:81%; color:#b8cbf0;">DEEP SLEEP</div>
+        <div style="position:absolute; right:110px; top:12%; font-size:28px; font-weight:800; letter-spacing:3px; color:#d8ebff;">BRAIN WAVES</div>
+      </div>
+      <div id="hypna-title">HYPNAGOGIA</div>
+    </div>
+    <div id="flash-layer"></div>
+    <div id="caption-layer"><span id="caption-text"></span></div>
+  </div>
+  <div id="hud-preview">Preview</div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
